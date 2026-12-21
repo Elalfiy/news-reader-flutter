@@ -22,7 +22,7 @@ class LoginScreen extends StatelessWidget {
         backgroundColor: Colors.teal,
       ),
 
-      body: Column(
+      body: SingleChildScrollView(child: Column(
         crossAxisAlignment: CrossAxisAlignment.center,
 
         children: [
@@ -48,8 +48,9 @@ class LoginScreen extends StatelessWidget {
 
                 CustomText(
                   controller: passcon,
-                  label: "passowrd",
+                  label: "password",
                   icon: Icons.password,
+                  obscure: true,
 
                   validator: (value) {
                     if (value == null || value.isEmpty) {
@@ -63,9 +64,9 @@ class LoginScreen extends StatelessWidget {
 
                 ElevatedButton(
                   onPressed: () async {
-                    if (Fromkey.currentState!.validate()) {
-                      await myprovider.login(email: emailcon.text, password: passcon.text,);
-                    }
+                    if (!Fromkey.currentState!.validate()) return;
+                    await myprovider.login(email: emailcon.text, password: passcon.text,);
+                    if (!context.mounted) return;
                     ScaffoldMessenger.of(context).showSnackBar(
                       SnackBar(
                         duration: Duration(seconds: 2),
@@ -80,6 +81,16 @@ class LoginScreen extends StatelessWidget {
                     }
                   },
                   child: Text("login"),
+                ),
+
+                TextButton(
+                  onPressed: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(builder: (context) => Homepage()),
+                    );
+                  },
+                  child: Text("continue as guest"),
                 ),
 
                 SizedBox(height: 20),
@@ -103,7 +114,7 @@ class LoginScreen extends StatelessWidget {
             ),
           ),
         ],
-      ),
+      )),
     );
   }
 }

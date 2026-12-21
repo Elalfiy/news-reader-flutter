@@ -5,6 +5,7 @@ class CustomText extends StatelessWidget {
   final String label;
   final String? Function(String?)? validator;
   final TextEditingController controller;
+  final bool obscure;
 
   CustomText({
     super.key,
@@ -12,6 +13,7 @@ class CustomText extends StatelessWidget {
     required this.label,
     this.validator,
     required this.controller,
+    this.obscure = false,
   });
 
   @override
@@ -19,6 +21,7 @@ class CustomText extends StatelessWidget {
     return TextFormField(
       validator: validator,
        controller: controller,
+       obscureText: obscure,
 
        decoration: InputDecoration(
         labelText: label,

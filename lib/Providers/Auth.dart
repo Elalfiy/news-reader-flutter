@@ -7,7 +7,11 @@ class AuthProvider extends ChangeNotifier {
   userModel; // عشان لو اول مره خالص مفيش داتا فلازم ميديش ايروو لحد ما اليوزر يدخل داتا
 
   Future<void> login({required String email, required String password}) async {
-    userModel = await Authservice.login(email: email, password: password);
+    try {
+      userModel = await Authservice.login(email: email, password: password);
+    } catch (e) {
+      userModel = null;
+    }
 
     notifyListeners();
   }
@@ -18,12 +22,16 @@ class AuthProvider extends ChangeNotifier {
     required String email,
     required String password,
   }) async {
-    userModel = await Authservice.sigup(
-      email: email,
-      password: password,
-      name: name,
-      contact: contact,
-    );
+    try {
+      userModel = await Authservice.sigup(
+        email: email,
+        password: password,
+        name: name,
+        contact: contact,
+      );
+    } catch (e) {
+      userModel = null;
+    }
 
     notifyListeners();
   }

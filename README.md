@@ -1,6 +1,6 @@
 # News Reader
 
-Flutter app that shows the news by category after login.
+Flutter app that shows the news by category (business, sports, health, technology) with login and register.
 
 **Built with:** Flutter, Provider, Dio
 

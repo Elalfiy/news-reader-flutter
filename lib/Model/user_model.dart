@@ -11,8 +11,8 @@ class UserModel {
 
   factory UserModel.FromJson(Map<String, dynamic> Json) {
     return UserModel(
-      massege: Json['massege']?? "",
-      status: Json['status'],
+      massege: Json['massege']?? Json['message']?? "",
+      status: Json['status']?? false,
       custid: Json['userid']?? 0,
     );
   }

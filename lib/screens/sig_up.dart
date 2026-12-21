@@ -1,5 +1,4 @@
 import 'package:f_news/Providers/Auth.dart';
-import 'package:f_news/main.dart';
 import 'package:f_news/screens/homepage.dart';
 import 'package:f_news/widget/custom_text.dart';
 import 'package:flutter/material.dart';
@@ -19,12 +18,12 @@ class SigUp extends StatelessWidget {
 
     return Scaffold(
       appBar: AppBar(
-        title: Text("login page"),
+        title: Text("register page"),
         centerTitle: true,
         backgroundColor: Colors.teal,
       ),
 
-      body: Column(
+      body: SingleChildScrollView(child: Column(
         crossAxisAlignment: CrossAxisAlignment.center,
 
         children: [
@@ -49,7 +48,7 @@ class SigUp extends StatelessWidget {
                 SizedBox(height: 20),
                 CustomText(
                   controller: emailcon,
-                  label: "emai",
+                  label: "email",
                   icon: Icons.email,
 
                   validator: (value) {
@@ -77,8 +76,9 @@ class SigUp extends StatelessWidget {
 
                 CustomText(
                   controller: passcon,
-                  label: "passowrd",
+                  label: "password",
                   icon: Icons.password,
+                  obscure: true,
 
                   validator: (value) {
                     if (value == null || value.isEmpty) {
@@ -92,18 +92,18 @@ class SigUp extends StatelessWidget {
 
                 ElevatedButton(
                   onPressed: () async {
-                    if (Fromkey.currentState!.validate()) {
+                    if (!Fromkey.currentState!.validate()) return;
                       await myprovider.sigup(
                         email: emailcon.text,
                         password: passcon.text,
                         name: namecom.text,
-                        contact: passcon.text,
+                        contact: contactcon.text,
                       );
-                    }
+                    if (!context.mounted) return;
                     ScaffoldMessenger.of(context).showSnackBar(
                       SnackBar(
                         duration: Duration(seconds: 2),
-                        content: Text(myprovider.userModel?.massege ?? " "),
+                        content: Text(myprovider.userModel?.massege ?? "no response "),
                       ),
                     );
                     if (myprovider.userModel?.status == true) {
@@ -119,7 +119,7 @@ class SigUp extends StatelessWidget {
             ),
           ),
         ],
-      ),
+      )),
     );
   }
 }
