@@ -3,8 +3,7 @@ import 'package:f_news/service/login_service.dart';
 import 'package:flutter/material.dart';
 
 class AuthProvider extends ChangeNotifier {
-  UserModel?
-  userModel; // عشان لو اول مره خالص مفيش داتا فلازم ميديش ايروو لحد ما اليوزر يدخل داتا
+  UserModel? userModel; // null until the user logs in
 
   Future<void> login({required String email, required String password}) async {
     try {
