@@ -7,7 +7,7 @@ class CustomText extends StatelessWidget {
   final TextEditingController controller;
   final bool obscure;
 
-  CustomText({
+  const CustomText({
     super.key,
     required this.icon,
     required this.label,
@@ -20,21 +20,12 @@ class CustomText extends StatelessWidget {
   Widget build(BuildContext context) {
     return TextFormField(
       validator: validator,
-       controller: controller,
-       obscureText: obscure,
-
-       decoration: InputDecoration(
+      controller: controller,
+      obscureText: obscure,
+      decoration: InputDecoration(
         labelText: label,
-        prefixIcon:Icon(icon),
-
-        border: OutlineInputBorder(
-
-          borderRadius: BorderRadius.circular(20),
-        )
-       ),
-
-       
+        prefixIcon: Icon(icon),
+      ),
     );
-
   }
 }

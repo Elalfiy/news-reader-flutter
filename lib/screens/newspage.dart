@@ -9,30 +9,37 @@ class Newspage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final title = catog[0].toUpperCase() + catog.substring(1);
     return Scaffold(
-      appBar: AppBar(title: Text(catog), centerTitle: true),
-
+      appBar: AppBar(title: Text(title)),
       body: Consumer<Newsprovider>(
-
         builder: (context, value, child) {
-
           if (value.error != null) {
-            return Center(child: Text(value.error!));
-          }
-          var newss = value.news?.news;
-          
-          if (newss == null) {
-            return Center(child: CircularProgressIndicator());
-
-          } else {
-            
-            return ListView.builder(
-              itemCount: newss.length,
-              itemBuilder: (context, index) {
-                return Cardwidget(news: newss[index]);
-              },
+            return Center(
+              child: Padding(
+                padding: const EdgeInsets.all(24),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Icon(Icons.wifi_off, size: 48, color: Theme.of(context).colorScheme.outline),
+                    const SizedBox(height: 8),
+                    Text(value.error!, textAlign: TextAlign.center),
+                  ],
+                ),
+              ),
             );
           }
+          var newss = value.news?.news;
+          if (newss == null) {
+            return const Center(child: CircularProgressIndicator());
+          }
+          return ListView.builder(
+            padding: const EdgeInsets.symmetric(vertical: 10),
+            itemCount: newss.length,
+            itemBuilder: (context, index) {
+              return Cardwidget(news: newss[index]);
+            },
+          );
         },
       ),
     );

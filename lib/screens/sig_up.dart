@@ -9,117 +9,66 @@ class SigUp extends StatelessWidget {
   final TextEditingController emailcon = TextEditingController();
   final TextEditingController contactcon = TextEditingController();
   final TextEditingController passcon = TextEditingController();
-  final Fromkey = GlobalKey<FormState>();
+  final fromkey = GlobalKey<FormState>();
   SigUp({super.key});
+
+  String? need(String? value, String msg) => (value == null || value.isEmpty) ? msg : null;
 
   @override
   Widget build(BuildContext context) {
     var myprovider = Provider.of<AuthProvider>(context, listen: false);
 
     return Scaffold(
-      appBar: AppBar(
-        title: Text("register page"),
-        centerTitle: true,
-        backgroundColor: Colors.teal,
-      ),
-
-      body: SingleChildScrollView(child: Column(
-        crossAxisAlignment: CrossAxisAlignment.center,
-
-        children: [
-          Icon(Icons.account_circle, size: 150, color: Colors.teal),
-          SizedBox(height: 20),
-          Form(
-            key: Fromkey,
-            child: Column(
-              children: [
-                CustomText(
-                  controller: namecom,
-                  label: "name",
-                  icon: Icons.person,
-
-                  validator: (value) {
-                    if (value == null || value.isEmpty) {
-                      return "please enter name";
-                    }
-                    return null;
-                  },
-                ),
-                SizedBox(height: 20),
-                CustomText(
-                  controller: emailcon,
-                  label: "email",
-                  icon: Icons.email,
-
-                  validator: (value) {
-                    if (value == null || value.isEmpty) {
-                      return "please enter email";
-                    }
-                    return null;
-                  },
-                ),
-                SizedBox(height: 20),
-
-                CustomText(
-                  controller: contactcon,
-                  label: "contact",
-                  icon: Icons.phone,
-
-                  validator: (value) {
-                    if (value == null || value.isEmpty) {
-                      return "please enter phone";
-                    }
-                    return null;
-                  },
-                ),
-                SizedBox(height: 20),
-
-                CustomText(
-                  controller: passcon,
-                  label: "password",
-                  icon: Icons.password,
-                  obscure: true,
-
-                  validator: (value) {
-                    if (value == null || value.isEmpty) {
-                      return "please enter password";
-                    }
-                    return null;
-                  },
-                ),
-
-                SizedBox(height: 20),
-
-                ElevatedButton(
-                  onPressed: () async {
-                    if (!Fromkey.currentState!.validate()) return;
+      appBar: AppBar(title: const Text("Create account")),
+      body: Center(
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.all(24),
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 420),
+            child: Form(
+              key: fromkey,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  CustomText(controller: namecom, label: "Name", icon: Icons.person_outline, validator: (v) => need(v, "Please enter your name")),
+                  const SizedBox(height: 14),
+                  CustomText(controller: emailcon, label: "Email", icon: Icons.email_outlined, validator: (v) => need(v, "Please enter your email")),
+                  const SizedBox(height: 14),
+                  CustomText(controller: contactcon, label: "Phone", icon: Icons.phone_outlined, validator: (v) => need(v, "Please enter your phone")),
+                  const SizedBox(height: 14),
+                  CustomText(controller: passcon, label: "Password", icon: Icons.lock_outline, obscure: true, validator: (v) => need(v, "Please enter a password")),
+                  const SizedBox(height: 22),
+                  FilledButton(
+                    onPressed: () async {
+                      if (!fromkey.currentState!.validate()) return;
                       await myprovider.sigup(
                         email: emailcon.text,
                         password: passcon.text,
                         name: namecom.text,
                         contact: contactcon.text,
                       );
-                    if (!context.mounted) return;
-                    ScaffoldMessenger.of(context).showSnackBar(
-                      SnackBar(
-                        duration: Duration(seconds: 2),
-                        content: Text(myprovider.userModel?.massege ?? "no response "),
-                      ),
-                    );
-                    if (myprovider.userModel?.status == true) {
-                    Navigator.push(
-                        context,
-                        MaterialPageRoute(builder: (context) => Homepage()),
+                      if (!context.mounted) return;
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        SnackBar(
+                          duration: const Duration(seconds: 2),
+                          content: Text(myprovider.userModel?.massege ?? "No response"),
+                        ),
                       );
-                    }
-                  },
-                  child: Text("register"),
-                ),
-              ],
+                      if (myprovider.userModel?.status == true) {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(builder: (context) => const Homepage()),
+                        );
+                      }
+                    },
+                    child: const Text("Register"),
+                  ),
+                ],
+              ),
             ),
           ),
-        ],
-      )),
+        ),
+      ),
     );
   }
 }
